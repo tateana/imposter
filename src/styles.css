@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 16px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+input,
+select,
+textarea {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button.primary {
+  background: #2563eb;
+  color: white;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #cbd5f5;
+  color: #1e293b;
+}
+
+.helper {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  height: 220px;
+  margin: 0 auto;
+  border-radius: 20px;
+  background: #1e293b;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  perspective: 1000px;
+  user-select: none;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  transition: transform 0.3s ease;
+}
+
+.card-face.back {
+  background: #2563eb;
+  transform: rotateY(180deg);
+  padding: 16px;
+  text-align: center;
+}
+
+.card.revealed .card-face {
+  transform: rotateY(180deg);
+}
+
+.card.revealed .card-face.back {
+  transform: rotateY(360deg);
+}
+
+.role {
+  font-weight: 700;
+}
+
+.highlight {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 16px;
+  border-radius: 16px;
+  background: #e2e8f0;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .card {
+    height: 200px;
+  }
+}
